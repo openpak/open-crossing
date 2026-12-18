@@ -51,6 +51,7 @@ type catalogResponse struct {
 		Pro              bool   `json:"pro"`
 		DesignType       string `json:"design_type"`
 		Lang             string `json:"lang"`
+		OfficialFlag     bool   `json:"official_flag"`
 		Digest           string `json:"digest"`
 		CreatedAt        int64  `json:"created_at"`
 		UpdatedAt        int64  `json:"updated_at"`
@@ -76,6 +77,7 @@ type catalogResponse struct {
 		StructureKind uint64 `json:"structure_kind"`
 		VisitCount    uint64 `json:"visit_count"`
 		Lang          string `json:"lang"`
+		OfficialFlag  bool   `json:"official_flag"`
 		Digest        string `json:"digest"`
 		CreatedAt     int64  `json:"created_at"`
 		UpdatedAt     int64  `json:"updated_at"`
@@ -133,6 +135,7 @@ func (c *Client) Catalog(ctx context.Context) ([]model.Item, error) {
 			OwnerPID:    strconv.FormatUint(d.Owner, 10),
 			LandName:    strings.TrimSpace(d.LandName),
 			Lang:        strings.TrimSpace(d.Lang),
+			Official:    d.OfficialFlag,
 			Pro:         d.Pro,
 			DesignType:  strings.TrimSpace(d.DesignType),
 			Count:       int(d.DownloadCount),
@@ -193,6 +196,7 @@ func (c *Client) Catalog(ctx context.Context) ([]model.Item, error) {
 			CreatorCode: model.CanonicalNumericCode("RA", r.PlannerID),
 			OwnerPID:    strconv.FormatUint(r.Owner, 10),
 			Lang:        strings.TrimSpace(r.Lang),
+			Official:    r.OfficialFlag,
 			Count:       int(r.VisitCount),
 			ImageBlob:   r.ImageBlob,
 			Image2Blob:  r.Image2Blob,
