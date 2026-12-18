@@ -1,0 +1,10 @@
+{{define "content"}}
+<div class="relay-intro">
+  <h1>Your Library</h1>
+  <p>Listings you've saved on OpenCrossing. Signed in as {{.User.Name}}.</p>
+  <div class="actions">
+    <a class="btn" href="https://verse.openpak.org/settings" rel="noopener">OpenVerse activity settings</a>
+  </div>
+</div>
+{{if .Items}}<ul class="grid">{{range .Items}}{{template "card" .}}{{end}}</ul>{{else}}<div class="notice"><p>You haven't saved any favourites yet. <a href="/browse">Browse OpenCrossing</a>.</p></div>{{end}}
+{{end}}

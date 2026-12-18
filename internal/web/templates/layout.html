@@ -1,0 +1,102 @@
+{{define "page"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1c29" media="(prefers-color-scheme: dark)">
+<title>{{.Title}} · OpenCrossing</title>
+<meta name="description" content="{{.Desc}}">
+<link rel="canonical" href="{{.Canonical}}">
+<meta property="og:site_name" content="OpenCrossing">
+<meta property="og:type" content="{{.OGType}}">
+<meta property="og:title" content="{{.Title}}">
+<meta property="og:description" content="{{.Desc}}">
+<meta property="og:url" content="{{.Canonical}}">
+<link rel="icon" href="/static/opencrossing.svg?v={{.Asset}}" type="image/svg+xml">
+<link rel="icon" href="/static/favicon-32.png?v={{.Asset}}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v={{.Asset}}">
+<link rel="stylesheet" href="/static/site.css?v={{.Asset}}">
+<script src="/static/pillselect.js?v={{.Asset}}" defer></script>
+<script src="/static/copy.js?v={{.Asset}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/static/opencrossing.svg?v={{.Asset}}" alt="" width="32" height="32">OpenCrossing</a>
+    <nav aria-label="Main" class="navlinks">
+      <a href="/" {{if eq .Path "/"}}aria-current="page"{{end}}>Home</a>
+      <a href="/browse" {{if eq .Path "/browse"}}aria-current="page"{{end}}>Browse</a>
+      {{if .User}}<a href="/library" {{if eq .Path "/library"}}aria-current="page"{{end}}>Library</a>{{end}}
+      {{if .IsMod}}<a href="/admin/reports" {{if eq .Path "/admin/reports"}}aria-current="page"{{end}}>Reports</a>{{end}}
+    </nav>
+    {{if ne .Path "/browse"}}<form class="search" action="/browse" method="get" role="search">
+      <label class="sr" for="hq">Search OpenCrossing</label>
+      <input id="hq" class="field" type="search" name="q" placeholder="Title, creator, island or code" maxlength="100">
+    </form>{{end}}
+    {{if .AuthOn}}<div class="who">
+      {{if .User}}<a class="btn ghost" href="/auth/logout">Sign out</a>
+      <a class="avatar-btn" href="{{or .WebsiteURL "https://openpak.org"}}/account" aria-label="Your account" title="{{.User.Name}}">{{.User.Initial}}</a>
+      {{else}}<a class="btn ghost" href="/auth/login?next={{.Path}}">Sign in</a>{{end}}
+    </div>{{end}}
+  </div>
+</header>
+<main id="main" class="wrap">
+  {{if .Delayed}}<p class="notice" role="status">Updates from the game server are delayed. Listings and counts may be out of date.</p>{{end}}
+{{template "content" .}}
+</main>
+{{$op := or .WebsiteURL "https://openpak.org"}}<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a href="/" class="brand"><img src="/static/opencrossing.svg?v={{.Asset}}" alt="" width="28" height="28">OpenCrossing</a>
+      <p class="muted">An open network for the consoles you already own. OpenCrossing is OpenPak's catalogue for Animal Crossing: New Horizons on Nintendo Switch.</p>
+      <p class="muted">Unofficial fan service, not affiliated with or endorsed by Nintendo.</p>
+    </div>
+    <nav aria-labelledby="foot-net"><h2 id="foot-net">OpenPak</h2><ul>
+      <li><a href="{{$op}}/">Home</a></li>
+      <li><a href="{{$op}}/titles">Titles</a></li>
+      <li><a href="{{$op}}/sites">Open sites</a></li>
+      <li><a href="{{$op}}/status">Status</a></li>
+    </ul></nav>
+    <nav aria-labelledby="foot-cat"><h2 id="foot-cat">Catalogue</h2><ul>
+      <li><a href="/browse">All listings</a></li>
+      <li><a href="/browse?cat=design">Custom Designs</a></li>
+      <li><a href="/browse?cat=dream">Dream Islands</a></li>
+      <li><a href="/browse?cat=resort">Happy Home Network</a></li>
+    </ul></nav>
+    <nav aria-labelledby="foot-proj"><h2 id="foot-proj">Community &amp; Source</h2><ul>
+      <li><a href="{{.VerseURL}}" rel="noopener">OpenVerse ACNH</a></li>
+      <li><a href="https://github.com/openpak/open-crossing" rel="noopener">Source</a></li>
+      <li><a href="{{$op}}/help">Help</a></li>
+    </ul></nav>
+    <nav aria-labelledby="foot-legal"><h2 id="foot-legal">Legal</h2><ul>
+      <li><a href="{{$op}}/terms">Terms</a></li>
+      <li><a href="{{$op}}/privacy">Privacy</a></li>
+      <li><a href="{{$op}}/legal">Trademarks and takedowns</a></li>
+    </ul></nav>
+    <div class="foot-bottom"><span><a href="{{$op}}/">Part of the OpenPak network</a> · © OpenPak · AGPL-3.0 · Animal Crossing: New Horizons is a trademark of Nintendo.</span></div>
+  </div>
+</footer>
+</body>
+</html>{{end}}
+
+{{define "card"}}<li class="tile-wrap"><a class="tile sel" href="/item/{{.Code}}">
+  <div class="tile-body">
+    {{if .HasImage}}<img class="tile-thumb{{if eq .Category "design"}} square{{end}}" src="/item/{{.Code}}/image" alt="{{.Title}}" loading="lazy">{{end}}
+    <div class="tile-top">
+      <span class="badge soft">{{catName .Category}}</span>
+      {{if .Official}}<span class="badge official">Official</span>{{end}}
+      <code class="code-pill">{{.DisplayCode}}</code>
+    </div>
+    <span class="tile-name" translate="no" dir="auto">{{.Title}}</span>
+    <span class="sub">by <span translate="no" dir="auto">{{.CreatorName}}</span>{{if and .LandName (ne .Category "dream")}} · {{.LandName}}{{end}}</span>
+    <div class="stats">
+      {{if gt .Count 0}}<span>{{num .Count}} {{countLabel .Category}}</span>{{end}}
+      {{if .Pro}}<span>PRO</span>{{end}}
+      {{if .Subtitle}}<span>{{.Subtitle}}</span>{{end}}
+      {{if not .Created.IsZero}}<span>{{date .Created}}</span>{{end}}
+    </div>
+  </div>
+</a></li>{{end}}

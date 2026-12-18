@@ -1,0 +1,59 @@
+{{define "content"}}
+{{$it := .Item}}
+<p class="hint"><a href="/browse?cat={{$it.Category}}">← Back to {{catPlural $it.Category}}</a></p>
+<div class="relay-intro">
+  <div class="tile-top">
+    <span class="badge soft">{{catName $it.Category}}</span>
+    {{if $it.Official}}<span class="badge official">Official</span>{{end}}
+    {{if $it.Pro}}<span class="badge soft">PRO Design</span>{{end}}
+  </div>
+  <h1 translate="no" dir="auto">{{$it.Title}}</h1>
+  <p>by <a href="/creator/{{$it.OwnerPID}}" translate="no" dir="auto">{{$it.CreatorName}}</a>{{if $it.CreatorCode}} · <code>{{formatCode $it.CreatorCode}}</code>{{end}}{{if and $it.LandName (ne $it.Category "dream")}} · Island: <span translate="no">{{$it.LandName}}</span>{{end}}</p>
+</div>
+{{if $it.HasImage}}
+<div class="detail-media">
+  <img {{if eq $it.Category "design"}}class="square" {{end}}src="/item/{{$it.Code}}/image" alt="{{$it.Title}}">
+  {{if $it.HasImage2}}<img src="/item/{{$it.Code}}/image2" alt="{{$it.Title}} preview 2">{{end}}
+</div>
+{{end}}
+<section class="panel">
+  <h2>In-game code</h2>
+  <p><code class="code-pill code-lg">{{$it.DisplayCode}}</code></p>
+  <p class="hint">
+    {{if eq $it.Category "design"}}Enter this code (or the creator's <code>{{formatCode $it.CreatorCode}}</code> ID) at the Custom Designs Portal inside Animal Crossing: New Horizons.{{end}}
+    {{if eq $it.Category "dream"}}Lie down in a bed inside your house, call Luna, and enter this Dream Address to visit.{{end}}
+    {{if eq $it.Category "resort"}}Open the Happy Home Network app on your NookPhone and search by Designer ID <code>{{$it.DisplayCode}}</code>.{{end}}
+  </p>
+  <div class="actions">
+    <button class="btn" type="button" data-copy="{{$it.DisplayCode}}">Copy code</button>
+    {{if .User}}
+    <form method="post" action="/item/{{$it.Code}}/favourite" class="inline-form">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      {{if .Fav}}<input type="hidden" name="action" value="remove"><button class="btn" type="submit">Remove favourite</button>
+      {{else}}<button class="btn primary" type="submit">Save to favourites</button>{{end}}
+    </form>
+    {{end}}
+  </div>
+</section>
+<section class="panel" aria-labelledby="verse-heading">
+  <h2 id="verse-heading">Discuss on OpenVerse</h2>
+  <p class="hint">Share screenshots, island tours, and design feedback in the Animal Crossing: New Horizons community on OpenVerse.</p>
+  <div class="actions">
+    <a class="btn primary" href="{{.VerseURL}}" rel="noopener">Open community</a>
+    <a class="btn" href="{{.VerseNew}}" rel="noopener">Start a post</a>
+  </div>
+</section>
+{{if .User}}
+<section class="panel">
+  <h2>Report listing</h2>
+  {{if .Reported}}<p class="notice" role="status">Thanks — your report has been queued for moderators.</p>{{else}}
+  <form method="post" action="/item/{{$it.Code}}/report">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <label class="sr" for="rep-reason">Reason</label>
+    <input id="rep-reason" class="field" type="text" name="reason" placeholder="Reason (optional)" maxlength="300">
+    <button class="btn ghost" type="submit">Report</button>
+  </form>
+  {{end}}
+</section>
+{{end}}
+{{end}}

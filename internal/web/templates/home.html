@@ -1,0 +1,36 @@
+{{define "content"}}
+<div class="relay-intro">
+  <h1>OpenCrossing</h1>
+  <p>Browse Custom Designs, Dream Islands, and Happy Home Network showcases published in Animal Crossing: New Horizons on OpenPak.</p>
+  <form class="lookup-form" action="/lookup" method="get" role="search">
+    <label class="sr" for="code-lookup">Look up ID</label>
+    <input id="code-lookup" class="field" type="text" name="code" placeholder="MO-, MA-, DA-, or RA- code" maxlength="20">
+    <button class="btn primary" type="submit">Find ID</button>
+  </form>
+</div>
+<nav class="tabs" aria-label="Category" data-pillselect>
+  <a href="/browse" aria-current="page">All <span class="count">{{num (index .Counts "all")}}</span></a>
+  <a href="/browse?cat=design">Custom Designs <span class="count">{{num (index .Counts "design")}}</span></a>
+  <a href="/browse?cat=dream">Dream Islands <span class="count">{{num (index .Counts "dream")}}</span></a>
+  <a href="/browse?cat=resort">Happy Home Network <span class="count">{{num (index .Counts "resort")}}</span></a>
+</nav>
+{{if eq (index .Counts "all") 0}}
+<div class="notice">
+  <h2>No listings yet</h2>
+  <p>Share a Custom Design, Dream Island, or Happy Home Network home inside Animal Crossing: New Horizons while connected to OpenPak and it appears here shortly.</p>
+</div>
+{{else}}
+<section class="shelf">
+  <div class="section-head"><h2>Custom Designs</h2><a href="/browse?cat=design">See all</a></div>
+  {{if .Designs}}<ul class="grid">{{range .Designs}}{{template "card" .}}{{end}}</ul>{{else}}<p class="empty">No custom designs posted yet. Upload one at the Custom Designs Portal in-game.</p>{{end}}
+</section>
+<section class="shelf">
+  <div class="section-head"><h2>Dream Islands</h2><a href="/browse?cat=dream">See all</a></div>
+  {{if .Dreams}}<ul class="grid">{{range .Dreams}}{{template "card" .}}{{end}}</ul>{{else}}<p class="empty">No dream islands shared yet.</p>{{end}}
+</section>
+<section class="shelf">
+  <div class="section-head"><h2>Happy Home Network</h2><a href="/browse?cat=resort">See all</a></div>
+  {{if .Resorts}}<ul class="grid">{{range .Resorts}}{{template "card" .}}{{end}}</ul>{{else}}<p class="empty">No Happy Home Network showcases shared yet.</p>{{end}}
+</section>
+{{end}}
+{{end}}

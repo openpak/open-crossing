@@ -1,0 +1,34 @@
+{{define "content"}}
+<div class="relay-intro">
+  <h1>{{catPlural .Cat}}</h1>
+  <form class="lookup-form" action="/browse" method="get" role="search">
+    {{if .Cat}}<input type="hidden" name="cat" value="{{.Cat}}">{{end}}
+    <label class="sr" for="bq">Search</label>
+    <input id="bq" class="field" type="search" name="q" value="{{.Q}}" placeholder="Title, creator, island or code" maxlength="100">
+    <select class="field" name="sort" aria-label="Sort by">
+      <option value="newest" {{if eq .Sort "newest"}}selected{{end}}>Newest</option>
+      <option value="popular" {{if eq .Sort "popular"}}selected{{end}}>Most popular</option>
+    </select>
+    <button class="btn primary" type="submit">Filter</button>
+  </form>
+</div>
+<nav class="tabs" aria-label="Category" data-pillselect>
+  <a href="/browse{{if .Q}}?q={{.Q}}{{end}}" {{if eq .Cat ""}}aria-current="page"{{end}}>All <span class="count">{{num (index .Counts "all")}}</span></a>
+  <a href="/browse?cat=design{{if .Q}}&q={{.Q}}{{end}}" {{if eq .Cat "design"}}aria-current="page"{{end}}>Custom Designs <span class="count">{{num (index .Counts "design")}}</span></a>
+  <a href="/browse?cat=dream{{if .Q}}&q={{.Q}}{{end}}" {{if eq .Cat "dream"}}aria-current="page"{{end}}>Dream Islands <span class="count">{{num (index .Counts "dream")}}</span></a>
+  <a href="/browse?cat=resort{{if .Q}}&q={{.Q}}{{end}}" {{if eq .Cat "resort"}}aria-current="page"{{end}}>Happy Home Network <span class="count">{{num (index .Counts "resort")}}</span></a>
+</nav>
+<p class="hint">{{num .Total}} listing(s)</p>
+{{if .Items}}
+<ul class="grid">{{range .Items}}{{template "card" .}}{{end}}</ul>
+{{if gt .TotalPages 1}}
+<nav class="pager" aria-label="Pagination">
+  {{if .HasPrev}}<a class="btn" href="/browse?cat={{.Cat}}&sort={{.Sort}}&q={{.Q}}&page={{sub .Page 1}}">Previous</a>{{end}}
+  <span class="hint">Page {{.Page}} of {{.TotalPages}}</span>
+  {{if .HasNext}}<a class="btn" href="/browse?cat={{.Cat}}&sort={{.Sort}}&q={{.Q}}&page={{add .Page 1}}">Next</a>{{end}}
+</nav>
+{{end}}
+{{else}}
+<div class="notice"><p>No listings match your filter.</p></div>
+{{end}}
+{{end}}

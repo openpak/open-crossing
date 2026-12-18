@@ -1,0 +1,22 @@
+{{define "content"}}
+<div class="relay-intro"><h1>Moderation reports</h1></div>
+{{if .Reports}}
+<ul>
+{{range .Reports}}
+<li class="panel">
+  <strong><a href="/item/{{.ItemCode}}">{{.Title}}</a></strong> ({{catName .Category}} · <code>{{formatCode .ItemCode}}</code>) — {{.Reason}}
+  <form method="post" action="/admin/reports" class="actions">
+    <input type="hidden" name="csrf" value="{{$.CSRF}}">
+    <input type="hidden" name="code" value="{{.ItemCode}}">
+    <button class="btn primary" name="decision" value="hide" type="submit">Hide listing</button>
+    <button class="btn" name="decision" value="dismiss" type="submit">Dismiss</button>
+  </form>
+</li>
+{{end}}
+</ul>
+{{else}}<p class="empty">No pending reports.</p>{{end}}
+{{if .Reviews}}
+<h2>Recent reviews</h2>
+<ul>{{range .Reviews}}<li><code>{{formatCode .ItemCode}}</code> — {{.Decision}} ({{stamp .Created}})</li>{{end}}</ul>
+{{end}}
+{{end}}
