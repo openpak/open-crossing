@@ -82,21 +82,28 @@
 </body>
 </html>{{end}}
 
-{{define "card"}}<li class="tile-wrap"><a class="tile sel" href="/item/{{.Code}}">
-  <div class="tile-body">
-    {{if .HasImage}}<img class="tile-thumb{{if eq .Category "design"}} square{{end}}" src="/item/{{.Code}}/image" alt="{{.Title}}" loading="lazy">{{end}}
-    <div class="tile-top">
-      <span class="badge soft">{{catName .Category}}</span>
-      {{if .Official}}<span class="badge official">Official</span>{{end}}
-      <code class="code-pill">{{.DisplayCode}}</code>
+{{define "card"}}<li class="tile-wrap"><article class="tile">
+  <a class="tile-link" href="/item/{{.Code}}">
+    {{if .HasImage}}<div class="tile-media{{if eq .Category "design"}} is-design{{end}}"><img src="/item/{{.Code}}/image" alt="{{.Title}}" loading="lazy"></div>
+    {{else if eq .Category "dream"}}<div class="tile-media dream-art" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><circle cx="17.5" cy="5.5" r=".8" fill="currentColor" stroke="none"/><circle cx="14.5" cy="3.5" r=".6" fill="currentColor" stroke="none"/></svg><span>Dream Island</span></div>
+    {{else}}<div class="tile-media design-art" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6Z"/></svg></div>{{end}}
+    <div class="tile-body">
+      <div class="tile-top">
+        <span class="badge cat-{{.Category}}">{{catName .Category}}</span>
+        {{if .Official}}<span class="badge official">Official</span>{{end}}
+        {{if .Pro}}<span class="badge">PRO</span>{{end}}
+      </div>
+      <span class="tile-name" translate="no" dir="auto">{{.Title}}</span>
+      <span class="sub">by <span translate="no" dir="auto">{{.CreatorName}}</span>{{if and .LandName (ne .Category "dream")}} · {{.LandName}}{{end}}</span>
+      <div class="stats">
+        {{if gt .Count 0}}<span>{{num .Count}} {{countLabel .Category}}</span>{{end}}
+        {{if .Subtitle}}<span>{{.Subtitle}}</span>{{end}}
+        {{if not .Created.IsZero}}<span>{{date .Created}}</span>{{end}}
+      </div>
     </div>
-    <span class="tile-name" translate="no" dir="auto">{{.Title}}</span>
-    <span class="sub">by <span translate="no" dir="auto">{{.CreatorName}}</span>{{if and .LandName (ne .Category "dream")}} · {{.LandName}}{{end}}</span>
-    <div class="stats">
-      {{if gt .Count 0}}<span>{{num .Count}} {{countLabel .Category}}</span>{{end}}
-      {{if .Pro}}<span>PRO</span>{{end}}
-      {{if .Subtitle}}<span>{{.Subtitle}}</span>{{end}}
-      {{if not .Created.IsZero}}<span>{{date .Created}}</span>{{end}}
-    </div>
+  </a>
+  <div class="tile-foot">
+    <code class="code-pill" title="{{.DisplayCode}}">{{.DisplayCode}}</code>
+    <button class="copy-chip" type="button" data-copy="{{.DisplayCode}}">Copy</button>
   </div>
-</a></li>{{end}}
+</article></li>{{end}}

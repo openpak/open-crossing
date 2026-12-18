@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="55%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#53d3c4" stop-opacity=".28"/>
+      <stop offset="60%" stop-color="#2f9e66" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#2f9e66" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="160" y1="68" x2="275" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#53d3c4"/>
+      <stop offset="100%" stop-color="#2f9e66"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="90" y1="215" x2="340" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#53d3c4" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#53d3c4" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#53d3c4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="220" cy="138" r="145" fill="url(#glow)"/>
+  <circle cx="220" cy="138" r="96" stroke="#53d3c4" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <circle cx="220" cy="138" r="126" stroke="#2f9e66" stroke-opacity=".14" stroke-width="1.5"/>
+  <!-- Soft floating stars -->
+  <path d="M110 74l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#fcd34d" fill-opacity=".8"/>
+  <path d="M332 88l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#92ebdc" fill-opacity=".85"/>
+  <circle cx="310" cy="54" r="3" fill="#c4b5fd" fill-opacity=".75"/>
+  <circle cx="128" cy="176" r="2.5" fill="#53d3c4" fill-opacity=".6"/>
+  <circle cx="344" cy="166" r="2.5" fill="#fcd34d" fill-opacity=".55"/>
+  <!-- Crescent moon -->
+  <path d="M318 118a16 16 0 1 1-14-24 12.5 12.5 0 0 0 14 24Z" fill="#c4b5fd" fill-opacity=".7"/>
+  <!-- Floating island base -->
+  <ellipse cx="220" cy="204" rx="108" ry="20" fill="#2f9e66" fill-opacity=".22"/>
+  <path d="M132 198c0-18 39-30 88-30s88 12 88 30c-22 10-54 14-88 14s-66-4-88-14Z" fill="#2f9e66" fill-opacity=".35"/>
+  <rect x="88" y="218" width="264" height="2" rx="1" fill="url(#sea)"/>
+  <!-- Centerpiece leaf badge -->
+  <g transform="translate(154 64)">
+    <rect x="6" y="6" width="120" height="120" rx="34" fill="#0b1c29" fill-opacity=".22"/>
+    <path fill="url(#leaf)" d="M66 6C112 6 126 20 126 66S112 126 66 126 6 112 6 66 20 6 66 6Z"/>
+    <path fill="#fff" d="M93 39C65 37 40 53 36 78c-2 11 4 20 13 21 23 2 45-16 49-45a14 14 0 0 0-5-15Z"/>
+    <path stroke="#2f9e66" stroke-width="6.5" stroke-linecap="round" d="M41 93c13-16 27-28 44-41"/>
+    <path stroke="#2f9e66" stroke-width="5.2" stroke-linecap="round" d="M58 74l-6-10M70 64l-5-8"/>
+  </g>
+</svg>

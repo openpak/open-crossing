@@ -1,7 +1,7 @@
 {{define "content"}}
-<div class="relay-intro">
+<div class="relay-intro compact">
   <h1>{{catPlural .Cat}}</h1>
-  <form class="lookup-form" action="/browse" method="get" role="search">
+  <form class="browse-bar" action="/browse" method="get" role="search">
     {{if .Cat}}<input type="hidden" name="cat" value="{{.Cat}}">{{end}}
     <label class="sr" for="bq">Search</label>
     <input id="bq" class="field" type="search" name="q" value="{{.Q}}" placeholder="Title, creator, island or code" maxlength="100">

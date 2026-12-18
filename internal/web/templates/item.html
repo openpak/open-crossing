@@ -1,59 +1,78 @@
 {{define "content"}}
 {{$it := .Item}}
-<p class="hint"><a href="/browse?cat={{$it.Category}}">← Back to {{catPlural $it.Category}}</a></p>
-<div class="relay-intro">
-  <div class="tile-top">
-    <span class="badge soft">{{catName $it.Category}}</span>
-    {{if $it.Official}}<span class="badge official">Official</span>{{end}}
-    {{if $it.Pro}}<span class="badge soft">PRO Design</span>{{end}}
+<p class="crumbs"><a href="/browse?cat={{$it.Category}}">← Back to {{catPlural $it.Category}}</a></p>
+<div class="item-layout">
+  <div class="side-stack">
+    {{if $it.HasImage}}
+    <div class="detail-media{{if eq $it.Category "design"}} is-design{{end}}">
+      <img src="/item/{{$it.Code}}/image" alt="{{$it.Title}}">
+      {{if $it.HasImage2}}<img src="/item/{{$it.Code}}/image2" alt="{{$it.Title}} preview 2">{{end}}
+    </div>
+    {{else if eq $it.Category "dream"}}
+    <div class="detail-dream-art" aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><circle cx="17.5" cy="5.5" r=".8" fill="currentColor" stroke="none"/></svg>
+      <span translate="no">{{$it.Title}}</span>
+    </div>
+    {{end}}
+    <section class="card info">
+      <div class="tile-top">
+        <span class="badge cat-{{$it.Category}}">{{catName $it.Category}}</span>
+        {{if $it.Official}}<span class="badge official">Official</span>{{end}}
+        {{if $it.Pro}}<span class="badge">PRO Design</span>{{end}}
+      </div>
+      <h1 translate="no" dir="auto">{{$it.Title}}</h1>
+      <p class="by">by <a href="/creator/{{$it.OwnerPID}}" translate="no" dir="auto">{{$it.CreatorName}}</a>{{if and $it.LandName (ne $it.Category "dream")}} · Island: <span translate="no">{{$it.LandName}}</span>{{end}}</p>
+      <dl class="facts">
+        {{if $it.CreatorCode}}<div><dt>{{if eq $it.Category "design"}}Creator ID{{else if eq $it.Category "resort"}}Designer ID{{else}}Dream Address{{end}}</dt><dd><code>{{formatCode $it.CreatorCode}}</code></dd></div>{{end}}
+        {{if $it.Subtitle}}<div><dt>Rank</dt><dd>{{$it.Subtitle}}</dd></div>{{end}}
+        {{if gt $it.Count 0}}<div><dt>{{if eq $it.Category "resort"}}Visits{{else}}Downloads{{end}}</dt><dd>{{num $it.Count}}</dd></div>{{end}}
+        {{if not $it.Created.IsZero}}<div><dt>Published</dt><dd>{{date $it.Created}}</dd></div>{{end}}
+      </dl>
+    </section>
   </div>
-  <h1 translate="no" dir="auto">{{$it.Title}}</h1>
-  <p>by <a href="/creator/{{$it.OwnerPID}}" translate="no" dir="auto">{{$it.CreatorName}}</a>{{if $it.CreatorCode}} · <code>{{formatCode $it.CreatorCode}}</code>{{end}}{{if and $it.LandName (ne $it.Category "dream")}} · Island: <span translate="no">{{$it.LandName}}</span>{{end}}</p>
-</div>
-{{if $it.HasImage}}
-<div class="detail-media">
-  <img {{if eq $it.Category "design"}}class="square" {{end}}src="/item/{{$it.Code}}/image" alt="{{$it.Title}}">
-  {{if $it.HasImage2}}<img src="/item/{{$it.Code}}/image2" alt="{{$it.Title}} preview 2">{{end}}
-</div>
-{{end}}
-<section class="panel">
-  <h2>In-game code</h2>
-  <p><code class="code-pill code-lg">{{$it.DisplayCode}}</code></p>
-  <p class="hint">
-    {{if eq $it.Category "design"}}Enter this code (or the creator's <code>{{formatCode $it.CreatorCode}}</code> ID) at the Custom Designs Portal inside Animal Crossing: New Horizons.{{end}}
-    {{if eq $it.Category "dream"}}Lie down in a bed inside your house, call Luna, and enter this Dream Address to visit.{{end}}
-    {{if eq $it.Category "resort"}}Open the Happy Home Network app on your NookPhone and search by Designer ID <code>{{$it.DisplayCode}}</code>.{{end}}
-  </p>
-  <div class="actions">
-    <button class="btn" type="button" data-copy="{{$it.DisplayCode}}">Copy code</button>
+  <div class="side-stack">
+    <section class="card info">
+      <span class="label">In-game code</span>
+      <div class="idline">
+        <code class="copy" data-copy="{{$it.DisplayCode}}">{{$it.DisplayCode}}</code>
+        <button class="btn primary copybtn" type="button" data-copy="{{$it.DisplayCode}}">Copy code</button>
+      </div>
+      <p class="hint">
+        {{if eq $it.Category "design"}}Enter this code (or <code>{{formatCode $it.CreatorCode}}</code>) at the Custom Designs Portal on your NookPhone or at Able Sisters.{{end}}
+        {{if eq $it.Category "dream"}}Lie down in a bed inside your house, call Luna, and enter this Dream Address to visit.{{end}}
+        {{if eq $it.Category "resort"}}Open the Happy Home Network app on your NookPhone and search by Designer ID <code>{{$it.DisplayCode}}</code>.{{end}}
+      </p>
+      {{if .User}}
+      <div class="action-row">
+        <form method="post" action="/item/{{$it.Code}}/favourite" class="inline-form">
+          <input type="hidden" name="csrf" value="{{.CSRF}}">
+          {{if .Fav}}<input type="hidden" name="action" value="remove"><button class="btn" type="submit">Remove favourite</button>
+          {{else}}<button class="btn" type="submit">Save to favourites</button>{{end}}
+        </form>
+      </div>
+      {{end}}
+    </section>
+    <section class="card verse-card" aria-labelledby="verse-heading">
+      <h2 id="verse-heading">Discuss on OpenVerse</h2>
+      <p class="hint">Share screenshots, island tours, and design feedback in the Animal Crossing: New Horizons community on OpenVerse.</p>
+      <div class="action-row">
+        <a class="btn primary" href="{{.VerseURL}}" rel="noopener">Open community</a>
+        <a class="btn" href="{{.VerseNew}}" rel="noopener">Start a post</a>
+      </div>
+    </section>
     {{if .User}}
-    <form method="post" action="/item/{{$it.Code}}/favourite" class="inline-form">
-      <input type="hidden" name="csrf" value="{{.CSRF}}">
-      {{if .Fav}}<input type="hidden" name="action" value="remove"><button class="btn" type="submit">Remove favourite</button>
-      {{else}}<button class="btn primary" type="submit">Save to favourites</button>{{end}}
-    </form>
+    <section class="card info">
+      <span class="label">Report listing</span>
+      {{if .Reported}}<p class="notice report-box" role="status">Thanks — your report has been queued for moderators.</p>{{else}}
+      <form method="post" action="/item/{{$it.Code}}/report" class="report-form">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <label class="sr" for="rep-reason">Reason</label>
+        <input id="rep-reason" class="field" type="text" name="reason" placeholder="Reason (optional)" maxlength="300">
+        <div><button class="btn ghost" type="submit">Report</button></div>
+      </form>
+      {{end}}
+    </section>
     {{end}}
   </div>
-</section>
-<section class="panel" aria-labelledby="verse-heading">
-  <h2 id="verse-heading">Discuss on OpenVerse</h2>
-  <p class="hint">Share screenshots, island tours, and design feedback in the Animal Crossing: New Horizons community on OpenVerse.</p>
-  <div class="actions">
-    <a class="btn primary" href="{{.VerseURL}}" rel="noopener">Open community</a>
-    <a class="btn" href="{{.VerseNew}}" rel="noopener">Start a post</a>
-  </div>
-</section>
-{{if .User}}
-<section class="panel">
-  <h2>Report listing</h2>
-  {{if .Reported}}<p class="notice" role="status">Thanks — your report has been queued for moderators.</p>{{else}}
-  <form method="post" action="/item/{{$it.Code}}/report">
-    <input type="hidden" name="csrf" value="{{.CSRF}}">
-    <label class="sr" for="rep-reason">Reason</label>
-    <input id="rep-reason" class="field" type="text" name="reason" placeholder="Reason (optional)" maxlength="300">
-    <button class="btn ghost" type="submit">Report</button>
-  </form>
-  {{end}}
-</section>
-{{end}}
+</div>
 {{end}}

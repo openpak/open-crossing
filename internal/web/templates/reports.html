@@ -1,9 +1,9 @@
 {{define "content"}}
-<div class="relay-intro"><h1>Moderation reports</h1></div>
+<div class="relay-intro compact"><h1>Moderation reports</h1></div>
 {{if .Reports}}
-<ul>
+<ul class="report-list">
 {{range .Reports}}
-<li class="panel">
+<li class="card">
   <strong><a href="/item/{{.ItemCode}}">{{.Title}}</a></strong> ({{catName .Category}} · <code>{{formatCode .ItemCode}}</code>) — {{.Reason}}
   <form method="post" action="/admin/reports" class="actions">
     <input type="hidden" name="csrf" value="{{$.CSRF}}">
