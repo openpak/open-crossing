@@ -429,7 +429,7 @@ func (s *Server) serveImage(w http.ResponseWriter, r *http.Request, second bool)
 		return
 	}
 	if err != nil {
-		http.Error(w, "upstream error", http.StatusBadGateway)
+		http.Error(w, "image temporarily unavailable", http.StatusBadGateway)
 		return
 	}
 	defer rc.Close()
