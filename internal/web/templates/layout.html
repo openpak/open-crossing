@@ -14,7 +14,7 @@
 <meta property="og:title" content="{{.Title}}">
 <meta property="og:description" content="{{.Desc}}">
 <meta property="og:url" content="{{.Canonical}}">
-<link rel="icon" href="/static/opencrossing.svg?v={{.Asset}}" type="image/svg+xml">
+<link rel="icon" href="/static/opencrossing.webp?v={{.Asset}}" type="image/webp">
 <link rel="icon" href="/static/favicon-32.png?v={{.Asset}}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v={{.Asset}}">
 <link rel="stylesheet" href="/static/site.css?v={{.Asset}}">
@@ -25,7 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a href="/" class="brand"><img src="/static/opencrossing.svg?v={{.Asset}}" alt="" width="32" height="32">OpenCrossing</a>
+    <a href="/" class="brand"><img src="/static/opencrossing.webp?v={{.Asset}}" alt="" width="32" height="32">OpenCrossing</a>
     <nav aria-label="Main" class="navlinks">
       <a href="/" {{if eq .Path "/"}}aria-current="page"{{end}}>Home</a>
       <a href="/browse" {{if eq .Path "/browse"}}aria-current="page"{{end}}>Browse</a>
@@ -50,7 +50,7 @@
 {{$op := or .WebsiteURL "https://openpak.org"}}<footer class="site-foot">
   <div class="wrap">
     <div>
-      <a href="/" class="brand"><img src="/static/opencrossing.svg?v={{.Asset}}" alt="" width="28" height="28">OpenCrossing</a>
+      <a href="/" class="brand"><img src="/static/opencrossing.webp?v={{.Asset}}" alt="" width="28" height="28">OpenCrossing</a>
       <p class="muted">An open network for the consoles you already own. OpenCrossing is OpenPak's catalogue for Animal Crossing: New Horizons on Nintendo Switch.</p>
       <p class="muted">Unofficial fan service, not affiliated with or endorsed by Nintendo.</p>
     </div>
